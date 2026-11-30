@@ -1,26 +1,76 @@
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import MainLayout from "../layouts/MainLayout";
+import Dashboard from "../features/dashboard/pages/Dashboard";
 
 function PlaceholderPage({ title }) {
-  return <div>{title}</div>;
+  return (
+    <div className="rounded-xl border border-border bg-surface p-6 shadow-card">
+      <h1 className="text-2xl font-bold text-text-primary">{title}</h1>
+      <p className="mt-2 text-text-secondary">هذه الصفحة قيد التطوير</p>
+    </div>
+  );
 }
 
-export default function AppRouter() {
+function AppRouter() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<Navigate to="/dashboard" replace />} />
-
-        <Route path="/login" element={<PlaceholderPage title="Login Page" />} />
-
         <Route
-          path="/dashboard"
-          element={<PlaceholderPage title="Dashboard Page" />}
+          path="/login"
+          element={<PlaceholderPage title="تسجيل الدخول" />}
         />
 
-        <Route path="/pos" element={<PlaceholderPage title="POS Page" />} />
+        <Route element={<MainLayout />}>
+          <Route path="/" element={<Navigate to="/dashboard" replace />} />
 
-        <Route path="*" element={<PlaceholderPage title="Page Not Found" />} />
+          <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/pos" element={<PlaceholderPage title="نقطة البيع" />} />
+          <Route
+            path="/products"
+            element={<PlaceholderPage title="المنتجات" />}
+          />
+          <Route
+            path="/inventory"
+            element={<PlaceholderPage title="المخزون" />}
+          />
+          <Route path="/sales" element={<PlaceholderPage title="المبيعات" />} />
+          <Route
+            path="/suppliers"
+            element={<PlaceholderPage title="الموردون" />}
+          />
+          <Route
+            path="/employees"
+            element={<PlaceholderPage title="الموظفون" />}
+          />
+          <Route
+            path="/attendance"
+            element={<PlaceholderPage title="الحضور والانصراف" />}
+          />
+          <Route
+            path="/branches"
+            element={<PlaceholderPage title="الفروع" />}
+          />
+          <Route
+            path="/expenses"
+            element={<PlaceholderPage title="المصروفات" />}
+          />
+          <Route
+            path="/reports"
+            element={<PlaceholderPage title="التقارير" />}
+          />
+          <Route
+            path="/settings"
+            element={<PlaceholderPage title="الإعدادات" />}
+          />
+        </Route>
+
+        <Route
+          path="*"
+          element={<PlaceholderPage title="الصفحة غير موجودة" />}
+        />
       </Routes>
     </BrowserRouter>
   );
 }
+
+export default AppRouter;
