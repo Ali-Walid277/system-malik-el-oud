@@ -1,10 +1,10 @@
 import AppProviders from "./app/providers";
-import ThemeTest from "./app/ThemeTest";
+import LanguageTest from "./app/LanguageTest";
 
 function App() {
   return (
     <AppProviders>
-      <ThemeTest />
+      <LanguageTest />
     </AppProviders>
   );
 }

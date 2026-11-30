@@ -1,0 +1,22 @@
+{
+  "app": {
+    "name": "مالك العود",
+    "welcome": "مرحباً بك في نظام مالك العود"
+  },
+  "navigation": {
+    "dashboard": "لوحة التحكم",
+    "products": "المنتجات",
+    "employees": "الموظفون",
+    "sales": "المبيعات",
+    "inventory": "المخزون",
+    "settings": "الإعدادات"
+  },
+  "common": {
+    "search": "بحث",
+    "add": "إضافة",
+    "edit": "تعديل",
+    "delete": "حذف",
+    "save": "حفظ",
+    "cancel": "إلغاء"
+  }
+}

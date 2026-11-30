@@ -1,0 +1,22 @@
+{
+  "app": {
+    "name": "MALIK EL OUD",
+    "welcome": "Welcome to MALIK EL OUD System"
+  },
+  "navigation": {
+    "dashboard": "Dashboard",
+    "products": "Products",
+    "employees": "Employees",
+    "sales": "Sales",
+    "inventory": "Inventory",
+    "settings": "Settings"
+  },
+  "common": {
+    "search": "Search",
+    "add": "Add",
+    "edit": "Edit",
+    "delete": "Delete",
+    "save": "Save",
+    "cancel": "Cancel"
+  }
+}
