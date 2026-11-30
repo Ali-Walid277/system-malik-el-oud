@@ -1,74 +1,66 @@
 import { Input } from "../../../components/ui";
 
-function ProductForm({ formData, onChange }) {
+function ProductForm({ register, errors }) {
   return (
     <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
       <Input
         label="اسم المنتج"
-        name="name"
         placeholder="أدخل اسم المنتج"
-        value={formData.name}
-        onChange={onChange}
+        error={errors.name?.message}
+        {...register("name")}
       />
 
       <Input
         label="كود المنتج"
-        name="code"
         placeholder="أدخل كود المنتج"
-        value={formData.code}
-        onChange={onChange}
+        error={errors.code?.message}
+        {...register("code")}
       />
 
       <Input
         label="التصنيف"
-        name="category"
         placeholder="أدخل التصنيف"
-        value={formData.category}
-        onChange={onChange}
+        error={errors.category?.message}
+        {...register("category")}
       />
 
       <Input
         label="العلامة التجارية"
-        name="brand"
         placeholder="أدخل العلامة التجارية"
-        value={formData.brand}
-        onChange={onChange}
+        error={errors.brand?.message}
+        {...register("brand")}
       />
 
       <Input
         label="سعر البيع"
-        name="sellingPrice"
         type="number"
         placeholder="أدخل سعر البيع"
-        value={formData.sellingPrice}
-        onChange={onChange}
+        error={errors.sellingPrice?.message}
+        {...register("sellingPrice")}
       />
 
       <Input
         label="سعر الشراء"
-        name="purchasePrice"
         type="number"
         placeholder="أدخل سعر الشراء"
-        value={formData.purchasePrice}
-        onChange={onChange}
+        error={errors.purchasePrice?.message}
+        {...register("purchasePrice")}
       />
 
       <Input
         label="الكمية"
-        name="quantity"
         type="number"
         placeholder="أدخل الكمية"
-        value={formData.quantity}
-        onChange={onChange}
+        error={errors.quantity?.message}
+        {...register("quantity")}
       />
 
       <Input
         label="الحد الأدنى للمخزون"
-        name="minStock"
         type="number"
         placeholder="أدخل الحد الأدنى"
-        value={formData.minStock}
-        onChange={onChange}
+        error={errors.minStock?.message}
+        {...register("minStock")}
       />
     </div>
   );

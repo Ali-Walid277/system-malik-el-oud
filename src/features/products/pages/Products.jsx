@@ -1,20 +1,25 @@
 import { useState } from "react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+
 import {
   Package,
   Layers,
   Tags,
   AlertTriangle,
   Plus,
-  Filter,
+  Download,
 } from "lucide-react";
 
 import { Modal, Button, Card } from "../../../components/ui";
+
 import ProductForm from "../components/ProductForm";
 import ProductsTable from "../components/ProductsTable";
 import ProductDetails from "../components/ProductDetails";
 import ProductFilters from "../components/ProductFilters";
+
+import productSchema from "../schemas/productSchema";
 import exportProducts from "../utils/exportProducts";
-import { Download } from "lucide-react";
 
 const initialFormData = {
   name: "",
@@ -28,28 +33,35 @@ const initialFormData = {
 };
 
 function Products() {
+  // Products State
   const [products, setProducts] = useState([]);
-  const [formData, setFormData] = useState(initialFormData);
+
+  // Modals State
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingProduct, setEditingProduct] = useState(null);
   const [selectedProduct, setSelectedProduct] = useState(null);
   const [deletingProduct, setDeletingProduct] = useState(null);
+
+  // Filters State
   const [filters, setFilters] = useState({
     category: "",
     brand: "",
     stock: "",
   });
 
+  // React Hook Form
+  const {
+    register,
+    handleSubmit,
+    reset,
+    formState: { errors },
+  } = useForm({
+    resolver: zodResolver(productSchema),
+    defaultValues: initialFormData,
+  });
+
   // Statistics
   const totalProducts = products.length;
-
-  const categories = [
-    ...new Set(products.map((product) => product.category).filter(Boolean)),
-  ];
-
-  const brands = [
-    ...new Set(products.map((product) => product.brand).filter(Boolean)),
-  ];
 
   const totalCategories = new Set(
     products
@@ -90,46 +102,68 @@ function Products() {
     },
   ];
 
-  // Handle Input Changes
-  function handleInputChange(event) {
-    const { name, value } = event.target;
+  // Available Categories and Brands
+  const categories = [
+    ...new Set(products.map((product) => product.category).filter(Boolean)),
+  ];
 
-    setFormData((prev) => ({
+  const brands = [
+    ...new Set(products.map((product) => product.brand).filter(Boolean)),
+  ];
+
+  // Filter Products
+  const filteredProducts = products.filter((product) => {
+    const matchesCategory =
+      !filters.category || product.category === filters.category;
+
+    const matchesBrand = !filters.brand || product.brand === filters.brand;
+
+    const matchesStock =
+      !filters.stock ||
+      (filters.stock === "low"
+        ? product.quantity <= product.minStock
+        : product.quantity > product.minStock);
+
+    return matchesCategory && matchesBrand && matchesStock;
+  });
+
+  // Handle Filter Changes
+  function handleFilterChange(name, value) {
+    setFilters((prev) => ({
       ...prev,
       [name]: value,
     }));
   }
 
+  // Reset Filters
+  function handleResetFilters() {
+    setFilters({
+      category: "",
+      brand: "",
+      stock: "",
+    });
+  }
+
   // Reset Form
   function resetForm() {
-    setFormData(initialFormData);
+    reset(initialFormData);
     setEditingProduct(null);
   }
 
-  // Open Modal
+  // Open Add Modal
   function handleOpenModal() {
     resetForm();
     setIsModalOpen(true);
   }
 
-  // Close Modal
+  // Close Add / Edit Modal
   function handleCloseModal() {
     setIsModalOpen(false);
     resetForm();
   }
 
   // Save Product
-  function handleSaveProduct() {
-    if (
-      !formData.name.trim() ||
-      !formData.code.trim() ||
-      !formData.sellingPrice
-    ) {
-      alert("من فضلك أدخل اسم المنتج والكود وسعر البيع");
-      return;
-    }
-
-    // Check Duplicate Product Code
+  function handleSaveProduct(formData) {
     const isCodeExists = products.some(
       (product) =>
         product.code.trim().toLowerCase() ===
@@ -190,7 +224,7 @@ function Products() {
   function handleEditProduct(product) {
     setEditingProduct(product);
 
-    setFormData({
+    reset({
       name: product.name,
       code: product.code,
       category: product.category,
@@ -204,39 +238,10 @@ function Products() {
     setIsModalOpen(true);
   }
 
+  // View Product
   function handleViewProduct(product) {
     setSelectedProduct(product);
   }
-
-  function handleFilterChange(name, value) {
-    setFilters((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
-  }
-
-  function handleResetFilters() {
-    setFilters({
-      category: "",
-      brand: "",
-      stock: "",
-    });
-  }
-
-  const filteredProducts = products.filter((product) => {
-    const matchesCategory =
-      !filters.category || product.category === filters.category;
-
-    const matchesBrand = !filters.brand || product.brand === filters.brand;
-
-    const matchesStock =
-      !filters.stock ||
-      (filters.stock === "low"
-        ? product.quantity <= product.minStock
-        : product.quantity > product.minStock);
-
-    return matchesCategory && matchesBrand && matchesStock;
-  });
 
   return (
     <div className="space-y-6">
@@ -291,13 +296,6 @@ function Products() {
 
       {/* Products Table */}
       <Card title="قائمة المنتجات">
-        <div className="mb-6 flex flex-wrap items-center gap-3">
-          <Button variant="outline">
-            <Filter size={18} />
-            تصفية
-          </Button>
-        </div>
-
         <div className="mb-6">
           <ProductFilters
             categories={categories}
@@ -324,19 +322,22 @@ function Products() {
         description="أدخل بيانات المنتج"
         size="xl"
       >
-        <ProductForm formData={formData} onChange={handleInputChange} />
+        <form onSubmit={handleSubmit(handleSaveProduct)}>
+          <ProductForm register={register} errors={errors} />
 
-        <div className="mt-6 flex justify-end gap-3 border-t border-border pt-5">
-          <Button variant="outline" onClick={handleCloseModal}>
-            إلغاء
-          </Button>
+          <div className="mt-6 flex justify-end gap-3 border-t border-border pt-5">
+            <Button variant="outline" onClick={handleCloseModal}>
+              إلغاء
+            </Button>
 
-          <Button onClick={handleSaveProduct}>
-            {editingProduct ? "حفظ التعديلات" : "حفظ المنتج"}
-          </Button>
-        </div>
+            <Button type="submit">
+              {editingProduct ? "حفظ التعديلات" : "حفظ المنتج"}
+            </Button>
+          </div>
+        </form>
       </Modal>
 
+      {/* Product Details Modal */}
       <Modal
         isOpen={!!selectedProduct}
         onClose={() => setSelectedProduct(null)}
@@ -359,6 +360,7 @@ function Products() {
           <p className="font-semibold text-text-primary">
             {deletingProduct?.name}
           </p>
+
           <p className="mt-1 text-sm text-text-secondary">
             كود المنتج: {deletingProduct?.code}
           </p>
