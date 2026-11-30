@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { ThemeProvider } from "../context/ThemeContext";
+import ThemeProvider from "../context/ThemeProvider";
 
 const queryClient = new QueryClient({
   defaultOptions: {
