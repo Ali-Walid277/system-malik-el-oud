@@ -1,10 +1,10 @@
-import AppRouter from "./app/router";
 import AppProviders from "./app/providers";
+import DesignSystemTest from "./app/DesignSystemTest";
 
 function App() {
   return (
     <AppProviders>
-      <AppRouter />
+      <DesignSystemTest />
     </AppProviders>
   );
 }
