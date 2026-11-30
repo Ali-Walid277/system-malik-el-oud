@@ -1,12 +1,7 @@
-import AppRouter from "./app/router";
-import AppProviders from "./app/providers";
+import StoreTest from "./app/StoreTest";
 
 function App() {
-  return (
-    <AppProviders>
-      <AppRouter />
-    </AppProviders>
-  );
+  return <StoreTest />;
 }
 
 export default App;
