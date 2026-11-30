@@ -1,10 +1,10 @@
+import AppRouter from "./app/router";
 import AppProviders from "./app/providers";
-import LanguageTest from "./app/LanguageTest";
 
 function App() {
   return (
     <AppProviders>
-      <LanguageTest />
+      <AppRouter />
     </AppProviders>
   );
 }
