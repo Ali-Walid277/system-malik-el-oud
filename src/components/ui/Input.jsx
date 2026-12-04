@@ -45,7 +45,7 @@ const Input = forwardRef(function Input(
           <button
             type="button"
             onClick={() => setShowPassword((prev) => !prev)}
-            className="absolute inset-y-0 end-3 flex items-center text-text-secondary transition-colors hover:text-primary"
+            className="absolute inset-y-0 inset-e-3 flex items-center text-text-secondary transition-colors hover:text-primary"
             aria-label={showPassword ? "Hide password" : "Show password"}
           >
             {showPassword ? <EyeOff size={19} /> : <Eye size={19} />}
