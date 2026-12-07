@@ -13,6 +13,7 @@ import {
   Wallet,
   BarChart3,
   Settings,
+  BuildingComplex,
 } from "lucide-react";
 
 const navigation = [
@@ -30,6 +31,7 @@ const navigation = [
       { name: "المخزون", path: "/inventory", icon: Boxes },
       { name: "المبيعات", path: "/sales", icon: Receipt },
       { name: "الموردون", path: "/suppliers", icon: Truck },
+      { name: "الشركات", path: "/companies", icon: BuildingComplex },
     ],
   },
   {
@@ -52,14 +54,14 @@ const navigation = [
 
 function Sidebar({ onNavigate }) {
   return (
-    <aside className="flex h-screen w-64 shrink-0 flex-col border-l border-border bg-surface">
+    <aside className="sticky top-0 flex h-screen w-64 shrink-0 self-start flex-col border-l border-border bg-surface">
+      {" "}
       <div className="border-b border-border px-6 py-6">
         <h1 className="text-2xl font-bold tracking-wide text-primary">
           MALIK EL OUD
         </h1>
         <p className="mt-1 text-xs text-text-secondary">نظام إدارة المتجر</p>
       </div>
-
       <nav className="flex-1 space-y-6 overflow-y-auto p-4">
         {navigation.map((group) => (
           <div key={group.title}>
@@ -93,7 +95,6 @@ function Sidebar({ onNavigate }) {
           </div>
         ))}
       </nav>
-
       <div className="border-t border-border p-4">
         <p className="text-center text-xs text-text-muted">
           MALIK EL OUD © {new Date().getFullYear()}

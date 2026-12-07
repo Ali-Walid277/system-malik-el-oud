@@ -83,7 +83,7 @@ function Products() {
   const statistics = [
     { title: "إجمالي المنتجات", icon: Package, value: totalProducts },
     { title: "التصنيفات", icon: Layers, value: totalCategories },
-    { title: "العلامات التجارية", icon: Tags, value: totalBrands },
+    { title: "الشركة", icon: Tags, value: totalBrands },
     {
       title: "منتجات منخفضة المخزون",
       icon: AlertTriangle,

@@ -26,7 +26,7 @@ function ProductsTable({ products, onDelete, onEdit, onView }) {
     },
     {
       key: "brand",
-      label: "العلامة التجارية",
+      label: "الشركة",
     },
     {
       key: "sellingPrice",

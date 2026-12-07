@@ -1,7 +1,10 @@
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+
 import MainLayout from "../layouts/MainLayout";
+import Login from "../features/auth/pages/Login";
 import Dashboard from "../features/dashboard/pages/Dashboard";
 import Products from "../features/products/pages/Products";
+import CompaniesPage from "../features/companies/pages/CompaniesPage";
 
 function PlaceholderPage({ title }) {
   return (
@@ -16,13 +19,12 @@ function AppRouter() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route
-          path="/login"
-          element={<PlaceholderPage title="تسجيل الدخول" />}
-        />
+        {/* Authentication */}
+        <Route path="/login" element={<Login />} />
 
+        {/* Main Application */}
         <Route element={<MainLayout />}>
-          <Route path="/" element={<Navigate to="/dashboard" replace />} />
+          <Route path="/" element={<Navigate to="/login" replace />} />
 
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/pos" element={<PlaceholderPage title="نقطة البيع" />} />
@@ -36,6 +38,7 @@ function AppRouter() {
             path="/suppliers"
             element={<PlaceholderPage title="الموردون" />}
           />
+          <Route path="/companies" element={<CompaniesPage />} />
           <Route
             path="/employees"
             element={<PlaceholderPage title="الموظفون" />}
@@ -62,6 +65,7 @@ function AppRouter() {
           />
         </Route>
 
+        {/* Not Found */}
         <Route
           path="*"
           element={<PlaceholderPage title="الصفحة غير موجودة" />}
