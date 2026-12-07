@@ -1,4 +1,5 @@
 import { Card, Badge } from "../../../components/ui";
+import ProductImage from "./ProductImage";
 
 function ProductDetails({ product }) {
   if (!product) return null;
@@ -21,19 +22,33 @@ function ProductDetails({ product }) {
 
   return (
     <div className="space-y-5">
+      {/* Product Image */}
+      <div className="flex flex-col items-center gap-3 rounded-xl border border-border bg-background p-5">
+        <ProductImage
+          image={product.image}
+          alt={product.name}
+          className="h-40 w-40"
+        />
+
+        <h2 className="text-lg font-bold text-text-primary">{product.name}</h2>
+
+        <p className="text-sm text-text-secondary">{product.code}</p>
+      </div>
+
+      {/* Product Information */}
       <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
         <Card title="المعلومات الأساسية">
           <div className="space-y-4">
             {details.map((item) => (
               <div
                 key={item.label}
-                className="flex items-center justify-between gap-3 border-b border-border pb-3 last:border-0"
+                className="flex items-center justify-between gap-3 border-b border-border pb-3 last:border-0 last:pb-0"
               >
                 <span className="text-sm text-text-secondary">
                   {item.label}
                 </span>
 
-                <span className="text-sm font-semibold text-text-primary">
+                <span className="text-sm font-medium text-text-primary">
                   {item.value || "—"}
                 </span>
               </div>
@@ -46,13 +61,13 @@ function ProductDetails({ product }) {
             {inventoryDetails.map((item) => (
               <div
                 key={item.label}
-                className="flex items-center justify-between gap-3 border-b border-border pb-3 last:border-0"
+                className="flex items-center justify-between gap-3 border-b border-border pb-3 last:border-0 last:pb-0"
               >
                 <span className="text-sm text-text-secondary">
                   {item.label}
                 </span>
 
-                <span className="text-sm font-semibold text-text-primary">
+                <span className="text-sm font-medium text-text-primary">
                   {item.value}
                 </span>
               </div>
@@ -61,10 +76,9 @@ function ProductDetails({ product }) {
         </Card>
       </div>
 
-      <div className="flex items-center justify-between rounded-lg border border-border bg-background p-4">
-        <span className="text-sm font-medium text-text-secondary">
-          حالة المخزون
-        </span>
+      {/* Stock Status */}
+      <div className="flex items-center justify-between rounded-xl border border-border bg-background p-4">
+        <span className="font-medium text-text-primary">حالة المخزون</span>
 
         <Badge variant={isLowStock ? "danger" : "success"}>
           {isLowStock ? "مخزون منخفض" : "متوفر"}

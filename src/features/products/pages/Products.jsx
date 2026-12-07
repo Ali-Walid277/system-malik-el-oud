@@ -35,6 +35,7 @@ const initialFormData = {
 function Products() {
   // Products State
   const [products, setProducts] = useState([]);
+  const [productImage, setProductImage] = useState(null);
 
   // Modals State
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -80,21 +81,9 @@ function Products() {
   ).length;
 
   const statistics = [
-    {
-      title: "إجمالي المنتجات",
-      icon: Package,
-      value: totalProducts,
-    },
-    {
-      title: "التصنيفات",
-      icon: Layers,
-      value: totalCategories,
-    },
-    {
-      title: "العلامات التجارية",
-      icon: Tags,
-      value: totalBrands,
-    },
+    { title: "إجمالي المنتجات", icon: Package, value: totalProducts },
+    { title: "التصنيفات", icon: Layers, value: totalCategories },
+    { title: "العلامات التجارية", icon: Tags, value: totalBrands },
     {
       title: "منتجات منخفضة المخزون",
       icon: AlertTriangle,
@@ -127,27 +116,19 @@ function Products() {
     return matchesCategory && matchesBrand && matchesStock;
   });
 
-  // Handle Filter Changes
   function handleFilterChange(name, value) {
-    setFilters((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
+    setFilters((prev) => ({ ...prev, [name]: value }));
   }
 
-  // Reset Filters
   function handleResetFilters() {
-    setFilters({
-      category: "",
-      brand: "",
-      stock: "",
-    });
+    setFilters({ category: "", brand: "", stock: "" });
   }
 
   // Reset Form
   function resetForm() {
     reset(initialFormData);
     setEditingProduct(null);
+    setProductImage(null);
   }
 
   // Open Add Modal
@@ -156,7 +137,7 @@ function Products() {
     setIsModalOpen(true);
   }
 
-  // Close Add / Edit Modal
+  // Close Modal
   function handleCloseModal() {
     setIsModalOpen(false);
     resetForm();
@@ -186,6 +167,7 @@ function Products() {
       purchasePrice: Number(formData.purchasePrice),
       quantity: Number(formData.quantity),
       minStock: Number(formData.minStock),
+      image: productImage,
     };
 
     if (editingProduct) {
@@ -197,13 +179,7 @@ function Products() {
         ),
       );
     } else {
-      setProducts((prev) => [
-        ...prev,
-        {
-          id: Date.now(),
-          ...productData,
-        },
-      ]);
+      setProducts((prev) => [...prev, { id: Date.now(), ...productData }]);
     }
 
     handleCloseModal();
@@ -223,6 +199,7 @@ function Products() {
   // Edit Product
   function handleEditProduct(product) {
     setEditingProduct(product);
+    setProductImage(product.image || null);
 
     reset({
       name: product.name,
@@ -323,7 +300,12 @@ function Products() {
         size="xl"
       >
         <form onSubmit={handleSubmit(handleSaveProduct)}>
-          <ProductForm register={register} errors={errors} />
+          <ProductForm
+            register={register}
+            errors={errors}
+            image={productImage}
+            onImageChange={setProductImage}
+          />
 
           <div className="mt-6 flex justify-end gap-3 border-t border-border pt-5">
             <Button variant="outline" onClick={handleCloseModal}>
