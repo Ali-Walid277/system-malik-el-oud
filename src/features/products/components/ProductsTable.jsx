@@ -21,10 +21,6 @@ function ProductsTable({ products, onDelete, onEdit, onView }) {
       label: "كود المنتج",
     },
     {
-      key: "category",
-      label: "التصنيف",
-    },
-    {
       key: "brand",
       label: "الشركة",
     },
@@ -37,10 +33,6 @@ function ProductsTable({ products, onDelete, onEdit, onView }) {
       key: "purchasePrice",
       label: "سعر الشراء",
       render: (row) => `${row.purchasePrice} ج.م`,
-    },
-    {
-      key: "quantity",
-      label: "الكمية",
     },
     {
       key: "actions",
