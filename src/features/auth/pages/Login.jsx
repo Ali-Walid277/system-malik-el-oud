@@ -1,14 +1,50 @@
 import { useState } from "react";
-import { Eye, EyeOff, LockKeyhole, Mail } from "lucide-react";
+import { useNavigate } from "react-router-dom";
+import { Eye, EyeOff, LockKeyhole, Phone, LoaderCircle } from "lucide-react";
+
+import { loginUser } from "../services/authService";
+import useAuthStore from "../../../store/useAuthStore";
 
 function Login() {
+  const navigate = useNavigate();
+  const setAuth = useAuthStore((state) => state.setAuth);
+
   const [showPassword, setShowPassword] = useState(false);
   const [rememberMe, setRememberMe] = useState(false);
+  const [phone, setPhone] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault();
 
-    // Backend authentication will be added later.
+    setError("");
+    setIsLoading(true);
+
+    try {
+      const data = await loginUser({
+        phone: phone.trim(),
+        password,
+      });
+
+      if (!data.accessToken || !data.user) {
+        throw new Error("استجابة تسجيل الدخول غير مكتملة");
+      }
+
+      setAuth(data.accessToken, data.user, rememberMe);
+
+      navigate("/dashboard", { replace: true });
+    } catch (error) {
+      const message =
+        error.response?.data?.message ||
+        error.message ||
+        "حدث خطأ أثناء تسجيل الدخول";
+
+      setError(message);
+    } finally {
+      setIsLoading(false);
+    }
   }
 
   return (
@@ -67,26 +103,28 @@ function Login() {
             </div>
 
             <form onSubmit={handleSubmit} className="space-y-5">
-              {/* Email */}
+              {/* Phone */}
               <div>
                 <label
-                  htmlFor="email"
+                  htmlFor="phone"
                   className="mb-2 block text-sm font-medium text-text-primary"
                 >
-                  البريد الإلكتروني
+                  رقم التليفون
                 </label>
 
                 <div className="relative">
-                  <Mail
+                  <Phone
                     size={18}
                     className="absolute right-4 top-1/2 -translate-y-1/2 text-text-muted"
                   />
 
                   <input
-                    id="email"
-                    type="email"
-                    placeholder="example@email.com"
-                    autoComplete="email"
+                    id="phone"
+                    type="tel"
+                    value={phone}
+                    onChange={(event) => setPhone(event.target.value)}
+                    placeholder="01xxxxxxxxx"
+                    autoComplete="tel"
                     required
                     className="w-full rounded-lg border border-border bg-background py-3 pe-4 ps-11 text-sm text-text-primary outline-none transition placeholder:text-text-muted focus:border-primary focus:ring-2 focus:ring-primary/10"
                   />
@@ -111,6 +149,8 @@ function Login() {
                   <input
                     id="password"
                     type={showPassword ? "text" : "password"}
+                    value={password}
+                    onChange={(event) => setPassword(event.target.value)}
                     placeholder="أدخل كلمة المرور"
                     autoComplete="current-password"
                     required
@@ -141,12 +181,30 @@ function Login() {
                 تذكرني
               </label>
 
+              {/* Error Message */}
+              {error && (
+                <div
+                  role="alert"
+                  className="rounded-lg border border-red-500/20 bg-red-500/10 p-3 text-sm text-red-500"
+                >
+                  {error}
+                </div>
+              )}
+
               {/* Submit */}
               <button
                 type="submit"
-                className="w-full rounded-lg bg-primary py-3 font-semibold text-white transition hover:bg-primary-dark"
+                disabled={isLoading}
+                className="flex w-full items-center justify-center gap-2 rounded-lg bg-primary py-3 font-semibold text-white transition hover:bg-primary-dark disabled:cursor-not-allowed disabled:opacity-60"
               >
-                تسجيل الدخول
+                {isLoading ? (
+                  <>
+                    <LoaderCircle size={18} className="animate-spin" />
+                    جاري تسجيل الدخول...
+                  </>
+                ) : (
+                  "تسجيل الدخول"
+                )}
               </button>
             </form>
 
