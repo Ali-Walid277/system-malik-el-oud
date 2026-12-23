@@ -1,10 +1,17 @@
 import { useTranslation } from "react-i18next";
-import { Menu, Moon, Sun, Languages, Bell, User } from "lucide-react";
+import { useNavigate } from "react-router-dom";
+import { Menu, Moon, Sun, Languages, Bell, User, LogOut } from "lucide-react";
+
 import useTheme from "../context/useTheme";
+import useAuthStore from "../store/useAuthStore";
 
 function Navbar({ onMenuClick, onMobileMenuClick }) {
   const { theme, toggleTheme } = useTheme();
   const { i18n } = useTranslation();
+  const navigate = useNavigate();
+
+  const user = useAuthStore((state) => state.user);
+  const logout = useAuthStore((state) => state.logout);
 
   const isArabic = i18n.language === "ar";
 
@@ -12,10 +19,14 @@ function Navbar({ onMenuClick, onMobileMenuClick }) {
     i18n.changeLanguage(isArabic ? "en" : "ar");
   }
 
+  function handleLogout() {
+    logout();
+    navigate("/login", { replace: true });
+  }
+
   return (
     <header className="flex h-20 items-center justify-between border-b border-border bg-surface px-4 md:px-6">
       <div className="flex items-center gap-4">
-        {/* Desktop Menu Button */}
         <button
           type="button"
           onClick={onMenuClick}
@@ -25,7 +36,6 @@ function Navbar({ onMenuClick, onMobileMenuClick }) {
           <Menu size={22} />
         </button>
 
-        {/* Mobile Menu Button */}
         <button
           type="button"
           onClick={onMobileMenuClick}
@@ -40,7 +50,7 @@ function Navbar({ onMenuClick, onMobileMenuClick }) {
         </h2>
       </div>
 
-      <div className="flex items-center gap-2 md:gap-3">
+      <div className="flex items-center gap-3 md:gap-3">
         <button
           type="button"
           onClick={toggleLanguage}
@@ -76,10 +86,24 @@ function Navbar({ onMenuClick, onMobileMenuClick }) {
           </div>
 
           <div className="hidden sm:block">
-            <p className="text-sm font-semibold text-text-primary">المدير</p>
-            <p className="text-xs text-text-secondary">مدير النظام</p>
+            <p className="text-sm font-semibold text-text-primary">
+              {user?.fullname || "المستخدم"}
+            </p>
+            <p className="text-xs text-text-secondary">
+              {user?.role || "موظف"}
+            </p>
           </div>
         </div>
+
+        <button
+          type="button"
+          onClick={handleLogout}
+          className="rounded-lg p-2 text-danger transition-colors hover:bg-danger/10"
+          title={isArabic ? "تسجيل الخروج" : "Logout"}
+          aria-label={isArabic ? "تسجيل الخروج" : "Logout"}
+        >
+          <LogOut size={20} />
+        </button>
       </div>
     </header>
   );
